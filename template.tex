@@ -193,11 +193,12 @@
 {AI Protein Design Lab}{Korea Advanced Institute of Science and Technology (KAIST)}{Jun 2025 -- Aug 2025}
 {Undergraduate Researcher (advisor: Gyu Rie Lee)}{Daejeon, South Korea}
 \resumeItemListStart
-\resumeProjectSubheading{Collaborative small-molecule sensor binder design campaigns}{}{}
-\resumeItem{Developed, standardized, and released a reproducible end-to-end binder design workflow during phenytoin and carbamazepine sensor-design campaigns, integrating diffusion-based backbone generation, LigandMPNN, Rosetta scoring, AF3/Boltz-2 refolding, PLACER, TMalign, and RMSD-based triage with parquet-based metric lineage and SLURM-scalable execution. [\href{https://github.com/daylight-00/ligand_binder_design}{\color{RoyalBlue}{code}}]}
-\resumeItem{Developed metric-guided LigandMPNN--FastRelax recycling to diversify and optimize candidate pools beyond sequence-only sampling across phenytoin/carbamazepine campaigns; in the carbamazepine campaign, expanded screened candidates (\textit{21$\rightarrow$275}) and improved the best Rosetta interface $\Delta\Delta G$ score (\textit{--25.4$\rightarrow$--31.6}). [\href{https://github.com/daylight-00/ligandMPNN_FR}{\color{RoyalBlue}{code}}]}
-\resumeProjectSubheading{RFdiffusion2 atom-wise RASA conditioning for ligand orientation control}{}{}
-\resumeItem{Implemented inference-time atom-wise RASA conditioning for RFdiffusion2 to control buried/exposed ligand atoms and improve ligand-orientation control while preserving compatibility with global RASA inputs. [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{PR}}]}
+\resumeProjectSubheading{De Novo Binder Design for Phenytoin and Carbamazepine Sensors}{}{}
+\resumeItem{Conducted computational de novo binder-design campaigns for phenytoin and carbamazepine sensors in collaboration with Kirill Alexandrov's lab; generated and screened candidates using diffusion-based backbone sampling, LigandMPNN, and Rosetta, then delivered shortlisted designs to the collaborators.}
+\resumeItem{Consolidated the binder-design workflow into SLURM-parallelized stages with parquet-based candidate-level metric tracking; integrated AF3/Boltz-2 refolding and PLACER analysis, and implemented symmetry-aware, linker-agnostic ligand RMSD to evaluate binding poses after protein alignment. [\href{https://github.com/daylight-00/ligand_binder_design}{\color{RoyalBlue}{code}}]}
+\resumeItem{Developed metric-guided LigandMPNN--FastRelax recycling to steer sequence sampling beyond diversification, selecting the lowest-Rosetta-ddG structure from 16 relaxed candidates per cycle; across 63 trajectories, observed decreases in mean candidate-pool Rosetta ddG ($-30.24 \to -35.13$) and LigandMPNN scores ($0.799 \to 0.674$) from cycle 1 to 32. [\href{https://github.com/daylight-00/ligandMPNN_FR}{\color{RoyalBlue}{code}}]}
+\resumeProjectSubheading{RFdiffusion2 Atom-wise rASA Conditioning}{}{}
+\resumeItem{Extended RFdiffusion2 inference to support atom-wise relative solvent accessibility (rASA) conditioning, enabling control over which ligand atoms are buried or exposed to guide binder orientation; implemented ligand atom-name mapping, preserved global-rASA compatibility, and demonstrated the capability on a trimethyllysine (M3L) target. [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{PR}}]}
 \resumeItemListEnd
 
 \resumeSubheadingInline
