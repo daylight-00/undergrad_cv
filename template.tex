@@ -1,7 +1,7 @@
 %-------------------------
 % Resume in Latex
-% Author : Jake Gutierrez
-% Based off of: https://github.com/sb2nov/resume
+% Author : David Hyunyoo Jang
+% Based off of: https://github.com/jakegut/resume; https://github.com/sb2nov/resume
 % License : MIT
 % Build : tectonic -X compile template.tex
 %         (XeTeX; fonts via fontspec, Unicode text in the PDF stays ATS-parsable)
@@ -134,10 +134,10 @@
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-\item
-\begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-\small#1 & \textbf{\small #2}\\
-\end{tabular*}\vspace{-7pt}
+\vspace{-2pt}\item
+\begin{tabularx}{\linewidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{1em}}r@{}}
+\textbf{\small #1} & \textbf{\small #2} \\
+\end{tabularx}\vspace{-7pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
@@ -208,7 +208,11 @@
 \resumeProjectSubheading{PREpiBind --- pMHC-II binding: representation benchmark \& web server}{}{}
 \resumeItem{Led PREpiBind, a controlled comparison of 10 protein representations under a shared joint-attention architecture for pMHC-II binding across qualitative, mass-spectrometry, and IC50 datasets; protein language models (PLMs) generally led qualitative/MS benchmarks, while NetMHCIIpan-4.3 performed best on thresholded IC50.}
 \resumeItem{Designed leakage-controlled splits and held-out evaluations (leave-one-molecule-out and mouse H2), showing that PLM advantages narrowed under distribution shift; reimplemented DeepNeo for baseline comparison.}
-\resumeItem{Showed that ESMC 300M matched ESMC 600M and ESM3 Small/Medium within seed variation (ROC-AUC 0.919--0.921); released code, datasets, trained checkpoints, and a public inference server with custom-sequence support and Colab/CLI demos. [\href{https://github.com/daylight-00/PREpiBind}{\color{RoyalBlue}{code}}; \href{https://lcdd.snu.ac.kr/prepibind/}{\color{RoyalBlue}{server}}]}
+\resumeItem{Showed that ESMC 300M matched ESMC 600M and ESM3 Small/Medium within seed variation (ROC-AUC 0.919--0.921); released code, datasets, trained checkpoints, and a public inference server with custom-sequence support and Colab/CLI demos. [\href{https://github.com/daylight-00/PREpiBind}{\color{RoyalBlue}{code}}; \href{https://lcdd.snu.ac.kr/prepibind}{\color{RoyalBlue}{server}}]}
+\resumeProjectSubheading{LigTerm --- MHC-II ligand-terminal prediction}{}{}
+\resumeItem{Reassessed and reformulated an existing proteolytic cleavage prediction task based on the biological interpretation of experimentally observed MHC class II ligands.}
+\resumeItem{Examined the predictive contributions of amino acid composition, positional sequence information, and protein language model representations through systematic computational analyses across 19 immunopeptidomics studies.}
+\resumeItem{Led model development, validation, and benchmarking, resulting in an open-source sequence-based predictor trained on over 400,000 ligand units and achieving N- and C-terminal AUROCs of 0.703 and 0.710 on an external test set. [\href{https://github.com/daylight-00/ligterm}{\color{RoyalBlue}{code}}]}
 \resumeProjectSubheading{LLMs on the Korean Pharmacist Licensing Exam}{}{}
 \resumeItem{Led an end-to-end bilingual benchmark of 27 proprietary and open-source LLMs on six years (2019--2024) of the Korean Pharmacist Licensing Examination, developing the exam extraction, translation, local/API inference, and official-scoring pipeline with human-percentile comparisons.}
 \resumeItem{Found that seven models passed all six exams in both languages, with the top model ranking among the top 12\% of human examinees; characterized logarithmic model size--performance trends and assessed potential pretraining contamination using temporal, cross-language, and subject-level evidence. [\href{https://github.com/daylight-00/llms-pass-kple}{\color{RoyalBlue}{code}}]}
@@ -239,19 +243,32 @@
 \begin{ieeereflist}
 \ieeerefitem{1}{PREpiBind: Protein Representation-integrated Epitope--MHC Class II Binding Prediction\\
 \textbf{David Hyunyoo Jang}, Dongwoo Kim, Untaek Hwang, Byungho Park, Yoonjoo Choi, Juyong Lee\\
-Submitted; preprint: \textit{bioRxiv} (2026), \href{https://doi.org/10.64898/2026.09.15.751749}{\color{RoyalBlue}{doi:10.64898/2026.09.15.751749}}}
+Under review; preprint: \textit{bioRxiv} (2026), \href{https://doi.org/10.64898/2026.09.15.751749}{\color{RoyalBlue}{doi:10.64898/2026.09.15.751749}}}
 \ieeerefitem{2}{Proprietary and Open-Source Large Language Models on the Korean Pharmacist Licensing Examination: A Comparative Benchmarking Study\\
 \textbf{David Hyunyoo Jang}, Juyong Lee\\
 Under review; preprint: \textit{medRxiv} (2025), \href{https://doi.org/10.1101/2025.04.15.25325584}{\color{RoyalBlue}{doi:10.1101/2025.04.15.25325584}}}
+\ieeerefitem{3}{LigTerm: ranking observed MHC class II ligand termini from sequence, and which residues the ranking relies on\\
+Dongwoo Kim, \textbf{David Hyunyoo Jang}, Woong-Hee Shin, Juyong Lee, Yoonjoo Choi\\
+\textit{in preparation}}
 \end{ieeereflist}
 
 
 %-----------SELECTED RESEARCH PROJECTS-----------
 % DRAFT: entries only; bullets are written after each project's final review.
-\section{Selected Research Projects}
+\section{Independent Research Projects}
 \resumeSubHeadingListStart
-\resumeSubheading{foldspace}{2026 -- present}{Self-initiated; evaluating pretrained folding representations as generative priors}{}
-\resumeSubheading{design\_cycle}{2026 -- present}{Self-initiated; follow-up to LigandMPNN--FastRelax recycling}{}
+\resumeProjectHeading{Design Cycle — Multi-objective Optimization Landscapes in Iterative Protein Design}{Jun 2026 -- Present}
+\resumeItemListStart
+\resumeItem{Investigating the limitations of individual design metrics as proxies for computational designability, motivated by discrepancies observed in iterative LigandMPNN–FastRelax optimization.}
+\resumeItem{Established a selection-free graph-based framework spanning over 560,000 sequence–structure states, integrating LigandMPNN, TMol, ESMFold2, RF3, and AF3 with energy, interface confidence (ipSAE2), and ensemble agreement (CORE) metrics.}
+\resumeItem{Performing large-scale retrospective search across over 219,000 selection strategies to characterize metric transfer, Pareto trade-offs, and coordinated improvement trajectories without presupposing a single optimization objective.}
+\resumeItemListEnd
+\resumeProjectHeading{Foldspace -- ESMC-Derived Latents for Protein Sequence--Structure Generation}{Sep 2026 -- Nov 2026}
+\resumeItemListStart
+\resumeItem{Explored whether pretrained protein language model representations could serve as generative latent spaces, motivated by ESMFold2's success in MSA-free structure prediction and the emergence of latent-based protein design.}
+\resumeItem{Designed two generative architectures: adapting RFD4-Proteina through partial and full latent replacement with ESMC-derived representations, and generating ESMFold2 mixed-single representations directly without a separately generated C$\alpha$ trace. [\href{https://github.com/daylight-00/foldspace}{\color{RoyalBlue}{code}}]}
+\resumeItem{Investigated latent reconstruction and flow-matching generation against matched controls, finding that high sequence decodability did not translate into reliable unconditional protein generation under the tested settings.}
+\resumeItemListEnd
 \resumeSubHeadingListEnd
 
 
@@ -262,7 +279,7 @@ Under review; preprint: \textit{medRxiv} (2025), \href{https://doi.org/10.1101/2
 \resumeItem{\textbf{ESMFold2--AtomWorks} --- integrated ESMFold2 with AtomWorks data structures and an optional Foundry training path; exact feature parity on reference fixtures and exact output parity under deterministic GPU kernels. [\href{https://github.com/daylight-00/esmfold2-atomworks}{\color{RoyalBlue}{code}}]}
 \resumeItem{\textbf{RosettaCommons Foundry} --- merged LigandMPNN inference improvements: per-design and ligand-interface confidence reporting, and parser overrides for AtomArray inputs. [\href{https://github.com/RosettaCommons/foundry/pull/306}{\color{RoyalBlue}{\#306}}; \href{https://github.com/RosettaCommons/foundry/pull/389}{\color{RoyalBlue}{\#389}}]}
 \resumeItem{\textbf{Upstream fixes} --- AtomWorks insertion-code residue parsing, proposed and incorporated upstream in \#116 [\href{https://github.com/RosettaCommons/atomworks/pull/107}{\color{RoyalBlue}{\#107}}]; ESMFold2 multi-component CCD ligand output, the same change now present upstream [\href{https://github.com/Biohub/esm/pull/416}{\color{RoyalBlue}{\#416}}].}
-\resumeItem{\textbf{patinae} (Rust/WGPU molecular viewer) --- fixed renderer failures on low-limit GPUs and Windows. \textit{Merged} [\href{https://github.com/zmactep/patinae/pull/28}{\color{RoyalBlue}{\#28}}; \href{https://github.com/zmactep/patinae/pull/29}{\color{RoyalBlue}{\#29}}]}
+% \resumeItem{\textbf{patinae} (Rust/WGPU molecular viewer) --- fixed renderer failures on low-limit GPUs and Windows. \textit{Merged} [\href{https://github.com/zmactep/patinae/pull/28}{\color{RoyalBlue}{\#28}}; \href{https://github.com/zmactep/patinae/pull/29}{\color{RoyalBlue}{\#29}}]}
 \resumeItemListEnd % = \end{itemize}\vspace{-5pt}
 
 
@@ -299,7 +316,7 @@ KIDDS 2025 Summer Workshop (Korean In silico bioDesign and Discovery Society), P
 \resumeItem{Led weekly study sessions on Natural Language Processing (Fall 2023) and PyTorch (Spring 2024), teaching deep learning concepts and applications in computational drug discovery.}
 \resumeItemListEnd
 \resumeSubheading
-{Military Service}{Aug 2025 -- Feb 2027 (Expected)}
+{Military Service}{Aug 2025 -- Feb 2027}
 {Team Leader, Sergeant}{III Corps, Republic of Korea Army}
 \resumeItemListStart
 \resumeItem{Led a 10-person air-defense team, coordinating personnel and overseeing the execution of assigned duties.}
