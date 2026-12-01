@@ -189,54 +189,67 @@
 %-----------EXPERIENCE-----------
 \section{Research Experience}
 \resumeSubHeadingListStart
+% Add Steinegger Lab above Independent Research after the internship begins.
+% Update Design Cycle results at submission; do not claim greedy-policy success prematurely.
+\resumeSubheading
+{Independent Research}{Jun 2026 -- Present}
+{Computational protein design}{}
+\resumeItemListStart
+\resumeProjectSubheading{Design Cycle --- Multi-objective Optimization in Iterative Protein Design}{}{Jun 2026 -- Present}
+\resumeItem{Investigating coordinated improvement of computational design quality, motivated by conflicting metric trends in LigandMPNN--FastRelax recycling.}
+\resumeItem{Developed a selection-free graph framework integrating LigandMPNN, TMol, and ESMFold2 to retrospectively compare structural transformations and metric-guided selection policies over shared design landscapes.}
+\resumeItem{Identified four policies from 219,575 candidates; validated two-cycle composite quality gains over initial designs and random redesign on 68 additional starting designs, with gains also observed in RF3 and AlphaFold 3 evaluations not used for selection. [\href{https://github.com/daylight-00/design_cycle/blob/384c0c9/runs/validation_v1/analysis_primary/REPORT.md}{\color{RoyalBlue}{validation}}]}
+\resumeItem{Investigating efficient stationary selection rules that sustain multi-cycle improvement without lookahead. [\href{https://github.com/daylight-00/design_cycle}{\color{RoyalBlue}{code}}]}
+\resumeProjectSubheading{Foldspace --- ESMC-Derived Latents for Sequence--Structure Generation}{}{Sep -- Nov 2026}
+\resumeItem{Investigated pretrained representations as generative latents through partial and full ESMC-derived latent replacement in RFD4-Proteina and direct generation of ESMFold2 mixed-single representations without a separate C$\alpha$ trace.}
+\resumeItem{Evaluated reconstruction and flow-matching generation against matched controls; high sequence decodability did not translate into reliable unconditional protein generation under tested settings. [\href{https://github.com/daylight-00/foldspace}{\color{RoyalBlue}{code}}]}
+\resumeItemListEnd
+
 \resumeSubheadingInline
 {AI Protein Design Lab}{Korea Advanced Institute of Science and Technology (KAIST)}{Jun 2025 -- Aug 2025}
 {Undergraduate Researcher (advisor: Gyu Rie Lee)}{Daejeon, South Korea}
 \resumeItemListStart
 \resumeProjectSubheading{De Novo Binder Design for Phenytoin and Carbamazepine Sensors}{}{}
-\resumeItem{Conducted computational de novo binder-design campaigns for phenytoin and carbamazepine sensors in collaboration with Kirill Alexandrov's lab; generated and screened candidates using diffusion-based backbone sampling, LigandMPNN, and Rosetta, then delivered shortlisted designs to the collaborators.}
-\resumeItem{Consolidated the binder-design workflow into SLURM-parallelized stages with parquet-based candidate-level metric tracking; integrated AF3/Boltz-2 refolding and PLACER analysis, and implemented symmetry-aware, linker-agnostic ligand RMSD to evaluate binding poses after protein alignment. [\href{https://github.com/daylight-00/ligand_binder_design}{\color{RoyalBlue}{code}}]}
-\resumeItem{Developed metric-guided LigandMPNN--FastRelax recycling to steer sequence sampling beyond diversification, selecting the lowest-Rosetta-ddG structure from 16 relaxed candidates per cycle; across 63 trajectories, observed decreases in mean candidate-pool Rosetta ddG ($-30.24 \to -35.13$) and LigandMPNN scores ($0.799 \to 0.674$) from cycle 1 to 32. [\href{https://github.com/daylight-00/ligandMPNN_FR}{\color{RoyalBlue}{code}}]}
+\resumeItem{Conducted de novo binder-design campaigns with Kirill Alexandrov's lab, integrating diffusion-based backbone generation, LigandMPNN, Rosetta, and structure prediction; delivered shortlisted designs to collaborators.}
+\resumeItem{Developed a scalable evaluation workflow integrating AlphaFold 3, Boltz-2, and PLACER, with symmetry-aware and linker-agnostic ligand RMSD calculations. [\href{https://github.com/daylight-00/ligand_binder_design}{\color{RoyalBlue}{code}}]}
+\resumeItem{Introduced metric-guided state selection into LigandMPNN--FastRelax recycling; across 63 trajectories, mean candidate-pool Rosetta ddG ($-30.24 \to -35.13$) and LigandMPNN scores ($0.799 \to 0.674$) decreased from cycle 1 to 32, while subsequent analysis revealed deterioration in refolding metrics. [\href{https://github.com/daylight-00/ligandMPNN_FR}{\color{RoyalBlue}{code}}]}
 \resumeProjectSubheading{RFdiffusion2 Atom-wise rASA Conditioning}{}{}
-\resumeItem{Extended RFdiffusion2 inference to support atom-wise relative solvent accessibility (rASA) conditioning, enabling control over which ligand atoms are buried or exposed to guide binder orientation; implemented ligand atom-name mapping, preserved global-rASA compatibility, and demonstrated the capability on a trimethyllysine (M3L) target. [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{PR}}]}
+\resumeItem{Extended RFdiffusion2 inference to expose its existing atom-wise relative solvent accessibility conditioning, enabling ligand-atom-level control of burial and exposure; demonstrated the implementation on trimethyllysine (M3L). [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{PR}}]}
 \resumeItemListEnd
 
 \resumeSubheadingInline
 {Laboratory of Computational Drug Discovery}{Seoul National University}{Jul 2023 -- Aug 2025}
 {Undergraduate Researcher (advisor: Juyong Lee)}{Seoul, South Korea}
 \resumeItemListStart
-\resumeProjectSubheading{PREpiBind --- pMHC-II binding: representation benchmark \& web server}{}{}
-\resumeItem{Led PREpiBind, a controlled comparison of 10 protein representations under a shared joint-attention architecture for pMHC-II binding across qualitative, mass-spectrometry, and IC50 datasets; protein language models (PLMs) generally led qualitative/MS benchmarks, while NetMHCIIpan-4.3 performed best on thresholded IC50.}
-\resumeItem{Designed leakage-controlled splits and held-out evaluations (leave-one-molecule-out and mouse H2), showing that PLM advantages narrowed under distribution shift; reimplemented DeepNeo for baseline comparison.}
-\resumeItem{Showed that ESMC 300M matched ESMC 600M and ESM3 Small/Medium within seed variation (ROC-AUC 0.919--0.921); released code, datasets, trained checkpoints, and a public inference server with custom-sequence support and Colab/CLI demos. [\href{https://github.com/daylight-00/PREpiBind}{\color{RoyalBlue}{code}}; \href{https://lcdd.snu.ac.kr/prepibind}{\color{RoyalBlue}{server}}]}
-\resumeProjectSubheading{LigTerm --- MHC-II ligand-terminal prediction}{}{}
-\resumeItem{Reassessed and reformulated an existing proteolytic cleavage prediction task based on the biological interpretation of experimentally observed MHC class II ligands.}
-\resumeItem{Examined the predictive contributions of amino acid composition, positional sequence information, and protein language model representations through systematic computational analyses across 19 immunopeptidomics studies.}
-\resumeItem{Led model development, validation, and benchmarking, resulting in an open-source sequence-based predictor trained on over 400,000 ligand units and achieving N- and C-terminal AUROCs of 0.703 and 0.710 on an external test set. [\href{https://github.com/daylight-00/ligterm}{\color{RoyalBlue}{code}}]}
-\resumeProjectSubheading{LLMs on the Korean Pharmacist Licensing Exam}{}{}
-\resumeItem{Led an end-to-end bilingual benchmark of 27 proprietary and open-source LLMs on six years (2019--2024) of the Korean Pharmacist Licensing Examination, developing the exam extraction, translation, local/API inference, and official-scoring pipeline with human-percentile comparisons.}
-\resumeItem{Found that seven models passed all six exams in both languages, with the top model ranking among the top 12\% of human examinees; characterized logarithmic model size--performance trends and assessed potential pretraining contamination using temporal, cross-language, and subject-level evidence. [\href{https://github.com/daylight-00/llms-pass-kple}{\color{RoyalBlue}{code}}]}
-\resumeProjectSubheading{CB1 receptor small-molecule virtual screening}{}{}
-\resumeItem{Reproduced an end-to-end structure-based virtual screen of the Enamine Hit Locator Library (460K compounds) against the CB1 receptor on an 8-GPU cluster ($\sim$12 h) --- self-compiling AutoDock-GPU from source for multi-GPU execution (the prebuilt binary used 1 of 8 GPUs) --- and automating batch docking, result parsing, and ranking.}
+\resumeProjectSubheading{PREpiBind --- Protein Representation Benchmarking for pMHC-II Binding}{}{}
+\resumeItem{Led a controlled comparison of 10 protein representations under a shared joint-attention architecture across qualitative, mass-spectrometry, and IC50 datasets; protein language models generally led qualitative/MS benchmarks, while NetMHCIIpan-4.3 led on thresholded IC50.}
+\resumeItem{Designed leakage-controlled splits and held-out evaluations (leave-one-molecule-out and mouse H2), showing that protein language model advantages narrowed under distribution shift.}
+\resumeItem{Showed ESMC 300M matched ESMC 600M and ESM3 Small/Medium within seed variation (ROC-AUC 0.919--0.921); released code, datasets, trained checkpoints, and a public inference server. [\href{https://github.com/daylight-00/PREpiBind}{\color{RoyalBlue}{code}}; \href{https://lcdd.snu.ac.kr/prepibind}{\color{RoyalBlue}{server}}]}
+\resumeProjectSubheading{LigTerm --- MHC-II Ligand-Terminal Prediction}{}{}
+\resumeItem{Reformulated a proteolytic cleavage prediction task around the biological interpretation of experimentally observed MHC-II ligand termini.}
+\resumeItem{Led model development and benchmarking using 19 immunopeptidomics studies and over 400,000 ligand units; assessed sequence and protein language model features, achieving external-test AUROCs of 0.703 and 0.710 for N- and C-terminal prediction. [\href{https://github.com/daylight-00/ligterm}{\color{RoyalBlue}{code}}]}
+\resumeProjectSubheading{Large Language Models on the Korean Pharmacist Licensing Exam}{}{}
+\resumeItem{Led an end-to-end bilingual benchmark of 27 LLMs across six years, assessing human-relative performance, scaling trends, and potential pretraining contamination; seven models passed all six examinations in both languages. [\href{https://github.com/daylight-00/llms-pass-kple}{\color{RoyalBlue}{code}}]}
+\resumeProjectSubheading{CB1 Receptor Small-Molecule Virtual Screening}{}{}
+\resumeItem{Reproduced a structure-based virtual screen of 460,000 compounds, resolving multi-GPU execution limitations in AutoDock-GPU and automating docking and result analysis.}
 \resumeItemListEnd
 
 \resumeSubheadingInline
 {Structure \& Knowledge Injection into Machine Learning Lab}{Seoul National University}{May 2024 -- Sep 2024}
 {Undergraduate Researcher (advisor: Jay-Yoon Lee)}{Seoul, South Korea}
 \resumeItemListStart
-\resumeProjectSubheading{Semi-supervised data augmentation for RoseTTAFold2NA}{\small\textit{collaboration with Minkyung Baek's lab}}{}
-\resumeItem{Implemented the training pipeline for a semi-supervised joint-loss objective that augments RF2NA with unlabeled self-distilled structures --- built the mixed labeled/unlabeled data loader, per-batch loss routing, and a distributed sampler with tunable unlabeled fraction, consolidating scattered prototype scripts into one parameterized training entry point.}
-\resumeItem{Designed and ran a controlled low-label study --- PDB-only vs distilled-augmentation vs joint-loss semi-supervision across 10/30/50\% label-density regimes --- to test whether unlabeled data improves RF2NA learning under sparse supervision.}
+\resumeProjectSubheading{Semi-supervised Learning for RoseTTAFold2NA}{\small\textit{collaboration with Minkyung Baek's lab}}{}
+\resumeItem{Implemented a semi-supervised joint-loss training pipeline integrating labeled experimental and unlabeled self-distilled structures, including mixed data loading, per-batch loss routing, and distributed sampling.}
+\resumeItem{Designed and conducted controlled comparisons of PDB-only training, distilled-data augmentation, and joint-loss semi-supervision across 10\%, 30\%, and 50\% label-density regimes.}
 \resumeItemListEnd
 
 \resumeSubheadingInline
 {Systems Pharmacology Lab}{Seoul National University}{Jun 2023 -- Jul 2023}
 {Undergraduate Internship (advisor: Minsoo Noh)}{Seoul, South Korea}
 \resumeItemListStart
-\resumeItem{Performed HaCaT cell culture and PGE$_2$ competitive ELISA to assess anti-inflammatory effects of tryptophol; conducted dose--response analysis and benchmarking against NSAIDs.}
+\resumeItem{Performed HaCaT cell culture and PGE$_2$ competitive ELISA to assess anti-inflammatory effects of tryptophol, including dose--response analysis and benchmarking against NSAIDs.}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
-
 
 %-----------PUBLICATIONS AND PREPRINTS-----------
 \section{Publications \& Preprints}
@@ -253,30 +266,13 @@ Dongwoo Kim, \textbf{David Hyunyoo Jang}, Woong-Hee Shin, Juyong Lee, Yoonjoo Ch
 \end{ieeereflist}
 
 
-%-----------SELECTED RESEARCH PROJECTS-----------
-% DRAFT: entries only; bullets are written after each project's final review.
-\section{Independent Research Projects}
-\resumeSubHeadingListStart
-\resumeProjectHeading{Design Cycle — Multi-objective Optimization Landscapes in Iterative Protein Design}{Jun 2026 -- Present}
-\resumeItemListStart
-\resumeItem{Investigating the limitations of individual design metrics as proxies for computational designability, motivated by discrepancies observed in iterative LigandMPNN–FastRelax optimization.}
-\resumeItem{Established a selection-free graph-based framework spanning over 560,000 sequence–structure states, integrating LigandMPNN, TMol, ESMFold2, RF3, and AF3 with energy, interface confidence (ipSAE2), and ensemble agreement (CORE) metrics.}
-\resumeItem{Performing large-scale retrospective search across over 219,000 selection strategies to characterize metric transfer, Pareto trade-offs, and coordinated improvement trajectories without presupposing a single optimization objective.}
-\resumeItemListEnd
-\resumeProjectHeading{Foldspace -- ESMC-Derived Latents for Protein Sequence--Structure Generation}{Sep 2026 -- Nov 2026}
-\resumeItemListStart
-\resumeItem{Explored whether pretrained protein language model representations could serve as generative latent spaces, motivated by ESMFold2's success in MSA-free structure prediction and the emergence of latent-based protein design.}
-\resumeItem{Designed two generative architectures: adapting RFD4-Proteina through partial and full latent replacement with ESMC-derived representations, and generating ESMFold2 mixed-single representations directly without a separately generated C$\alpha$ trace. [\href{https://github.com/daylight-00/foldspace}{\color{RoyalBlue}{code}}]}
-\resumeItem{Investigated latent reconstruction and flow-matching generation against matched controls, finding that high sequence decodability did not translate into reliable unconditional protein generation under the tested settings.}
-\resumeItemListEnd
-\resumeSubHeadingListEnd
 
 
 %-----------RESEARCH SOFTWARE AND OPEN SOURCE-----------
 \section{Research Software \& Open-Source Contributions}
 % top-level list: use the nested-list spacing of the other sections' bullets
 \begin{itemize}[leftmargin=0.2in, itemsep=2pt, parsep=2pt]
-\resumeItem{\textbf{ESMFold2--AtomWorks} --- integrated ESMFold2 with AtomWorks data structures and an optional Foundry training path; exact feature parity on reference fixtures and exact output parity under deterministic GPU kernels. [\href{https://github.com/daylight-00/esmfold2-atomworks}{\color{RoyalBlue}{code}}]}
+\resumeItem{\textbf{ESMFold2--AtomWorks} --- integrated ESMFold2 with AtomWorks and an optional Foundry training path; exact feature parity on reference fixtures and exact output parity under deterministic GPU kernels. [\href{https://github.com/daylight-00/esmfold2-atomworks}{\color{RoyalBlue}{code}}]}
 \resumeItem{\textbf{RosettaCommons Foundry} --- merged LigandMPNN inference improvements: per-design and ligand-interface confidence reporting, and parser overrides for AtomArray inputs. [\href{https://github.com/RosettaCommons/foundry/pull/306}{\color{RoyalBlue}{\#306}}; \href{https://github.com/RosettaCommons/foundry/pull/389}{\color{RoyalBlue}{\#389}}]}
 \resumeItem{\textbf{Upstream fixes} --- AtomWorks insertion-code residue parsing, proposed and incorporated upstream in \#116 [\href{https://github.com/RosettaCommons/atomworks/pull/107}{\color{RoyalBlue}{\#107}}]; ESMFold2 multi-component CCD ligand output, the same change now present upstream [\href{https://github.com/Biohub/esm/pull/416}{\color{RoyalBlue}{\#416}}].}
 % \resumeItem{\textbf{patinae} (Rust/WGPU molecular viewer) --- fixed renderer failures on low-limit GPUs and Windows. \textit{Merged} [\href{https://github.com/zmactep/patinae/pull/28}{\color{RoyalBlue}{\#28}}; \href{https://github.com/zmactep/patinae/pull/29}{\color{RoyalBlue}{\#29}}]}
@@ -298,7 +294,7 @@ KIDDS 2025 Summer Workshop (Korean In silico bioDesign and Discovery Society), P
 \resumeSubHeadingListStart
 \resumeSubheadingInline{Research Excellence Award}{2024 SNU Student-Directed Education Undergraduate Research Program}{2025}{President of Seoul National University}{}
 \resumeItemListStart
-\resumeItem{Awarded to two projects per fields (ten total) for excellence in research execution and outcomes.}
+\resumeItem{Recognized among ten projects for research excellence (two per field).}
 \resumeItemListEnd
 \resumeSubheading{2024 SNU Student-Directed Education Undergraduate Research Program}{2024}{Faculty of Liberal Education, Seoul National University}{}
 \resumeItemListStart
@@ -312,18 +308,15 @@ KIDDS 2025 Summer Workshop (Korean In silico bioDesign and Discovery Society), P
 \resumeSubHeadingListStart
 \resumeSubheadingInlineTwo{SNU Alpha}{Deep Learning Study Club}{Spring 2022 -- Winter 2024}{Executive Member, Co-Founder}{College of Pharmacy, Seoul National University}
 \resumeItemListStart
-\resumeItem{Co-founded and helped organize a peer-led deep learning study club for pharmacy students.}
-\resumeItem{Led weekly study sessions on Natural Language Processing (Fall 2023) and PyTorch (Spring 2024), teaching deep learning concepts and applications in computational drug discovery.}
+\resumeItem{Co-founded a peer-led deep learning study club for pharmacy students and led weekly study sessions on natural language processing and PyTorch.}
 \resumeItemListEnd
 \resumeSubheading
-{Military Service}{Aug 2025 -- Feb 2027}
-{Team Leader, Sergeant}{III Corps, Republic of Korea Army}
+{Military Service}{Aug 2025 -- Feb 2027 (Expected)}
+{Team Leader, Sergeant}{Republic of Korea Army}
 \resumeItemListStart
-\resumeItem{Led a 10-person air-defense team, coordinating personnel and overseeing the execution of assigned duties.}
-\resumeItem{Operated and maintained air-defense radar systems in a frontline sector along the Korean DMZ.}
+\resumeItem{Led a 10-person team, coordinating personnel and overseeing assigned duties.}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
-
 
 %-----------CLINICAL PHARMACY TRAINING-----------
 \section{Clinical Pharmacy Training}
@@ -332,23 +325,22 @@ KIDDS 2025 Summer Workshop (Korean In silico bioDesign and Discovery Society), P
 {Seoul National University Hospital}{Dec 2024 -- Feb 2025}
 {Hospital Pharmacy Practicum}{Seoul, South Korea}
 \resumeItemListStart
-\resumeItem{Completed rotations across 12 specialty departments, participating in medication dispensing, drug therapy case reviews, and patient counseling under pharmacist supervision.}
+\resumeItem{Completed rotations across 12 specialty departments, participating in medication therapy reviews and clinical pharmacy practice under pharmacist supervision.}
 \resumeItemListEnd
 \resumeSubheading
 {E-Blue Pharmacy}{Feb 2025 -- Mar 2025}
 {Community Pharmacy Practicum}{Suwon, South Korea}
 \resumeItemListStart
-\resumeItem{Reviewed prescriptions for potential medication-related problems and participated in medication therapy reviews and counseling on prescription and over-the-counter medications under pharmacist supervision.}
+\resumeItem{Participated in prescription review, medication therapy assessment, and patient counseling under pharmacist supervision.}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
-
 
 %-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in, label={}]
 \small{\item{
-\textbf{Programming \& Data}: Python, PyTorch, Numpy, Bash, pandas, matplotlib, Streamlit, Nginx \\
-\textbf{Modeling \& Docking}: RDKit, PyMOL, Chimera, AutoDock, PyRosetta, RFdiffusion (AA), LigandMPNN, AlphaFold3, ESMFold2/ESMC, AtomWorks/Foundry, TMol, Biotite \\
+\textbf{Programming \& Data}: Python, PyTorch, NumPy, Bash, pandas, matplotlib \\
+\textbf{Modeling \& Docking}: RDKit, PyMOL, PyRosetta, RFdiffusion, LigandMPNN, AlphaFold 3, ESMFold2/ESMC, AtomWorks/Foundry, TMol \\
 \textbf{Systems \& DevOps}: Linux, Git, Slurm, conda/mamba, HuggingFace \\
 \textbf{Experimental Techniques}: cell culture (HaCaT), buffer/reagent prep, competitive ELISA, serial dilutions, plate reader
 }}
