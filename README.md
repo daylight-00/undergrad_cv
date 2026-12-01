@@ -24,7 +24,7 @@ tectonic -X compile template_compact.tex
 
 The existing tracked `template.pdf` is inherited from main and does **not** represent these revised sources. Regenerate before submission.
 
-Layout check (2026-12-02): local XeLaTeX previews, reconstructed from the branch content with matching normalized document bodies and equivalent layout macros, produced three pages for the detailed version and two for the compact version. Those previews include the upcoming Steinegger Lab entry and the initial software contribution revision, but not the subsequent upstream-adoption audit changes. Compact section spacing was adjusted without reducing the font size; the updated previews remain three and two pages, respectively. Tectonic 0.17.0 was available but its required bundle was not cached, and network access was unavailable. The PDF previews have not been committed; build from the branch sources before submission.
+Layout check (2026-12-02, upstream-adoption revision): both complete local LaTeX sources were verified byte-for-byte against the GitHub blob SHAs before compiling with XeLaTeX. The detailed source (0d1c0ed54e3a53e1b0899d2fbcd44f22556aa462) builds to three US Letter pages; the compact source (2a3e4bac26273bccd80c65b6a43da37d2c3212da) builds to two. All five pages were rendered and inspected; no visible overlap or clipping was found. All 33 distinct source href targets in the detailed PDF and all 29 in the compact PDF were present as URI links. XCharter fonts are embedded; XeLaTeX emitted nonfatal Korean-font shape substitution and fancyhdr spacing warnings, with no overfull-box or missing-character warnings. No further text or spacing changes were needed. Tectonic could not be used offline because its required bundle was not cached. The new PDFs were generated locally, not committed to GitHub; regenerate the tracked PDF before submission.
 
 Offline fallback, when the required TeX Live packages and XCharter fonts are installed:
 
@@ -49,4 +49,4 @@ Selected research-software evidence:
 
 Personal project candidate (not included in the targeted IPD CVs): [Molstar Viewer Android](https://github.com/molstar/molstar-viewer-android), an Android host for the unmodified Mol* Viewer runtime, with native file integration and automated build/release workflows. Do not count its internal PRs as third-party upstream contributions. Consider a separate personal software entry in the master CV.
 
-Recheck statuses before submission. The previous layout previews predate this adoption-focused revision; rebuild and verify page boundaries and PDF contents before submitting.
+Recheck statuses before submission. The adoption-focused revision has been compiled and visually checked as described above. Rebuild and verify again after updating the actual Steinegger Lab research and final Design Cycle results.
