@@ -220,7 +220,7 @@
 \resumeItem{Developed a scalable evaluation workflow integrating AlphaFold 3, Boltz-2, and PLACER, with symmetry-aware and linker-agnostic ligand RMSD calculations. [\href{https://github.com/daylight-00/ligand_binder_design}{\color{RoyalBlue}{code}}]}
 \resumeItem{Introduced metric-guided LigandMPNN--FastRelax recycling; across 63 trajectories, mean candidate-pool Rosetta ddG ($-30.24 \to -35.13$) and LigandMPNN scores ($0.799 \to 0.674$) decreased from cycle 1 to 32, but refolding metrics worsened. [\href{https://github.com/daylight-00/ligandMPNN_FR}{\color{RoyalBlue}{code}}]}
 \resumeProjectSubheading{RFdiffusion2 Atom-wise rASA Conditioning}{}{}
-\resumeItem{Exposed RFdiffusion2's existing atom-wise relative solvent accessibility conditioning at inference to control ligand burial/exposure; demonstrated on trimethyllysine (M3L). [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{PR}}]}
+\resumeItem{Exposed RFdiffusion2's existing atom-wise relative solvent accessibility conditioning at inference to control ligand burial/exposure; demonstrated on trimethyllysine (M3L). [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{open PR}}]}
 \resumeItemListEnd
 
 \resumeSubheadingInline
@@ -276,13 +276,12 @@ Dongwoo Kim, \textbf{David Hyunyoo Jang}, Woong-Hee Shin, Juyong Lee, Yoonjoo Ch
 
 %-----------RESEARCH SOFTWARE AND OPEN SOURCE-----------
 \section{Research Software \& Open-Source Contributions}
-% top-level list: use the nested-list spacing of the other sections' bullets
 \begin{itemize}[leftmargin=0.2in, itemsep=2pt, parsep=2pt]
-\resumeItem{\textbf{ESMFold2--AtomWorks} --- integrated ESMFold2 with AtomWorks and an optional Foundry training path; exact feature parity on reference fixtures and exact output parity under deterministic GPU kernels. [\href{https://github.com/daylight-00/esmfold2-atomworks}{\color{RoyalBlue}{code}}]}
-\resumeItem{\textbf{RosettaCommons Foundry} --- merged LigandMPNN inference improvements: per-design and ligand-interface confidence reporting, and parser overrides for AtomArray inputs. [\href{https://github.com/RosettaCommons/foundry/pull/306}{\color{RoyalBlue}{\#306}}; \href{https://github.com/RosettaCommons/foundry/pull/389}{\color{RoyalBlue}{\#389}}]}
-\resumeItem{\textbf{Upstream fixes} --- AtomWorks insertion-code residue parsing, proposed and incorporated upstream in \#116 [\href{https://github.com/RosettaCommons/atomworks/pull/107}{\color{RoyalBlue}{\#107}}]; ESMFold2 multi-component CCD ligand output, the same change now present upstream [\href{https://github.com/Biohub/esm/pull/416}{\color{RoyalBlue}{\#416}}].}
-% \resumeItem{\textbf{patinae} (Rust/WGPU molecular viewer) --- fixed renderer failures on low-limit GPUs and Windows. \textit{Merged} [\href{https://github.com/zmactep/patinae/pull/28}{\color{RoyalBlue}{\#28}}; \href{https://github.com/zmactep/patinae/pull/29}{\color{RoyalBlue}{\#29}}]}
-\resumeItemListEnd % = \end{itemize}\vspace{-3pt}
+\resumeItem{\textbf{Foundry} --- implemented sampled-sequence MPNN confidence metrics and fixed AtomArray parser overrides. Merged [\href{https://github.com/RosettaCommons/foundry/pull/306}{\color{RoyalBlue}{\#306}}; \href{https://github.com/RosettaCommons/foundry/pull/389}{\color{RoyalBlue}{\#389}}].}
+\resumeItem{\textbf{RFD4-Proteina} --- fixed NaN reward aggregation, pre-oracle output retention, and input validation. Merged [\href{https://github.com/RosettaCommons/RFD4-Proteina/pull/70}{\color{RoyalBlue}{\#70}}; \href{https://github.com/RosettaCommons/RFD4-Proteina/pull/69}{\color{RoyalBlue}{\#69}}; \href{https://github.com/RosettaCommons/RFD4-Proteina/pull/104}{\color{RoyalBlue}{\#104}}].}
+\resumeItem{\textbf{ESMFold2--AtomWorks} --- integrated ESMFold2 with AtomWorks, achieving exact feature and deterministic output parity [\href{https://github.com/daylight-00/esmfold2-atomworks}{\color{RoyalBlue}{code}}]; proposed reuse of precomputed LM hidden states in ESMFold2 [\href{https://github.com/Biohub/esm/pull/415}{\color{RoyalBlue}{open \#415}}].}
+\resumeItem{\textbf{Upstream fixes} --- proposed fixes for AtomWorks insertion-code parsing [\href{https://github.com/RosettaCommons/atomworks/pull/107}{\color{RoyalBlue}{\#107}}] and ESMFold2 multi-component CCD ligand output [\href{https://github.com/Biohub/esm/pull/416}{\color{RoyalBlue}{\#416}}], addressed upstream in \href{https://github.com/RosettaCommons/atomworks/pull/116}{\color{RoyalBlue}{\#116}} and esm v3.4.2, respectively.}
+\resumeItemListEnd
 
 
 %-----------PRESENTATIONS-----------
