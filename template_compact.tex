@@ -1,0 +1,336 @@
+%-------------------------
+% Resume in Latex
+% Author : David Hyunyoo Jang
+% Based off of: https://github.com/jakegut/resume; https://github.com/sb2nov/resume
+% License : MIT
+% Build : tectonic -X compile template.tex
+%         (XeTeX; fonts via fontspec, Unicode text in the PDF stays ATS-parsable)
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{needspace}
+\setlist[itemize]{itemsep=0pt,parsep=0pt,topsep=2pt,partopsep=0pt}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{fontspec}
+\usepackage{kotex} % xetexko under XeTeX
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+\setmainfont{XCharter}[ % OpenType extension of Bitstream Charter
+  Extension      = .otf,
+  UprightFont    = *-Roman,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+]
+\xetexkofontregime{latin} % parentheses/punctuation in the Latin font, not the Hangul one
+\frenchspacing            % no extra space after sentence punctuation
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+\vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newenvironment{ieeereflist}{
+\begin{list}{}{
+\setlength{\leftmargin}{2.0em}
+\setlength{\itemindent}{0pt}
+\setlength{\labelwidth}{1.5em}
+\setlength{\labelsep}{0.5em}
+\setlength{\listparindent}{0pt}
+\setlength{\parsep}{0pt}
+\setlength{\topsep}{0pt}
+\setlength{\partopsep}{0pt}
+}
+}{
+\end{list}
+}
+\newcommand{\ieeerefitem}[2]{\item[\small\textbf{[#1]}] \small#2}
+
+\newcommand{\resumeItem}[1]{
+\item\small{
+{#1 \vspace{-2pt}}
+}
+}
+
+\newcommand{\classesList}[4]{
+\item\small{
+{#1 #2 #3 #4 \vspace{-2pt}}
+}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\Needspace{4\baselineskip}\vspace{-2pt}\item
+\begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1} & \textbf{\small #2} \\
+\textit{\small#3} & \textit{\small #4} \\
+\end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubheadingInline}[5]{
+\Needspace{4\baselineskip}\vspace{-2pt}\item
+\begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1}, {#2} & \textbf{\small #3} \\
+\textit{\small#4} & \textit{\small #5} \\
+\end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubheadingInlineTwo}[5]{
+\Needspace{4\baselineskip}\vspace{-2pt}\item
+\begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1} $|$ {#2} & \textbf{\small #3} \\
+\textit{\small#4} & \textit{\small #5} \\
+\end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+\item
+\begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+\textit{\small#1} & \textit{\small #2} \\
+\end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+\vspace{-2pt}\item
+\begin{tabularx}{\linewidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{1em}}r@{}}
+\textbf{\small #1} & \textbf{\small #2} \\
+\end{tabularx}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.2in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\resumeProjectSubheading}[3]{
+\Needspace{3\baselineskip}\vspace{1pt}\item[]
+\hspace*{-0.5\labelwidth}%
+\begin{tabular*}{\dimexpr\linewidth+0.5\labelwidth\relax}[t]{l@{\extracolsep{\fill}}r}
+\textbf{\small #1} {#2} & {\small #3} \\
+\end{tabular*}\vspace{-5pt}
+}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+\begin{center}
+{\Huge \scshape David Hyunyoo Jang} \\ \vspace{1pt}
+\small 
+\href{mailto:hwjang00@snu.ac.kr}{\raisebox{-0.2\height}\faEnvelope\ {hwjang00@snu.ac.kr}} ~ 
+\href{https://linkedin.com/in/daylight00/}{\raisebox{-0.2\height}\faLinkedin\ {daylight00}}  ~
+\href{https://github.com/daylight-00}{\raisebox{-0.2\height}\faGithub\ {daylight-00}} ~ $|$ ~ US Citizen
+\vspace{-8pt}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Seoul National University}{Mar 2022 -- Feb 2028 (Expected)}
+{PharmD}{Seoul, South Korea}
+\resumeSubheading
+{Korea University}{Mar 2019 -- Aug 2021}
+{Coursework in Materials Science and Engineering (no degree)}{Seoul, South Korea}
+\resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Research Experience}
+\resumeSubHeadingListStart
+% Add Steinegger Lab above Independent Research after the internship begins.
+% Update Design Cycle results at submission; do not claim greedy-policy success prematurely.
+\resumeSubheading
+{Independent Research}{}
+{Computational protein design}{}
+\resumeItemListStart
+\resumeProjectSubheading{Design Cycle --- Multi-objective Optimization in Iterative Protein Design}{}{Jun 2026 -- Present}
+\resumeItem{Investigating multi-metric design optimization, motivated by conflicting trends in LigandMPNN--FastRelax recycling.}
+\resumeItem{Developed a selection-free graph framework integrating LigandMPNN, TMol, and ESMFold2 to compare structural transformations and selection policies retrospectively.}
+\resumeItem{Selected four of 219,575 candidate policies; validated two-cycle composite computational quality gains over initial and random-redesign controls on 68 additional designs, with gains also observed in RF3 and AlphaFold 3 evaluations withheld from selection. [\href{https://github.com/daylight-00/design_cycle/blob/384c0c9/runs/validation_v1/analysis_primary/REPORT.md}{\color{RoyalBlue}{validation}}]}
+\resumeItem{Seeking efficient stationary selection rules for sustained multi-cycle improvement without lookahead. [\href{https://github.com/daylight-00/design_cycle}{\color{RoyalBlue}{code}}]}
+\resumeProjectSubheading{Foldspace --- ESMC-Derived Latents for Sequence--Structure Generation}{}{Sep -- Nov 2026}
+\resumeItem{Explored ESMC-derived latent replacement in RFD4-Proteina and direct generation of ESMFold2 mixed-single representations without a separate C$\alpha$ trace.}
+\resumeItem{Matched-control reconstruction and flow-matching experiments showed that high sequence decodability did not ensure reliable unconditional protein generation under tested settings. [\href{https://github.com/daylight-00/foldspace}{\color{RoyalBlue}{code}}]}
+\resumeItemListEnd
+
+\resumeSubheadingInline
+{AI Protein Design Lab}{Korea Advanced Institute of Science and Technology (KAIST)}{Jun 2025 -- Aug 2025}
+{Undergraduate Researcher (advisor: Gyu Rie Lee)}{Daejeon, South Korea}
+\resumeItemListStart
+\resumeProjectSubheading{De Novo Binder Design for Phenytoin and Carbamazepine Sensors}{}{}
+\resumeItem{Conducted de novo binder design with Kirill Alexandrov's lab using diffusion, LigandMPNN, Rosetta, and structure prediction; delivered shortlisted designs to collaborators.}
+\resumeItem{Developed a scalable evaluation workflow integrating AlphaFold 3, Boltz-2, and PLACER, with symmetry-aware and linker-agnostic ligand RMSD calculations. [\href{https://github.com/daylight-00/ligand_binder_design}{\color{RoyalBlue}{code}}]}
+\resumeItem{Introduced metric-guided LigandMPNN--FastRelax recycling; across 63 trajectories, mean candidate-pool Rosetta ddG ($-30.24 \to -35.13$) and LigandMPNN scores ($0.799 \to 0.674$) decreased from cycle 1 to 32, but refolding metrics worsened. [\href{https://github.com/daylight-00/ligandMPNN_FR}{\color{RoyalBlue}{code}}]}
+\resumeProjectSubheading{RFdiffusion2 Atom-wise rASA Conditioning}{}{}
+\resumeItem{Exposed RFdiffusion2's existing atom-wise relative solvent accessibility conditioning at inference to control ligand burial/exposure; demonstrated on trimethyllysine (M3L). [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{PR}}]}
+\resumeItemListEnd
+
+\resumeSubheadingInline
+{Laboratory of Computational Drug Discovery}{Seoul National University}{Jul 2023 -- Aug 2025}
+{Undergraduate Researcher (advisor: Juyong Lee)}{Seoul, South Korea}
+\resumeItemListStart
+\resumeProjectSubheading{PREpiBind --- Protein Representation Benchmarking for pMHC-II Binding}{}{}
+\resumeItem{Led a benchmark of 10 protein representations under shared joint attention; protein language models (PLMs) generally led qualitative/MS datasets, while NetMHCIIpan-4.3 led thresholded IC50.}
+\resumeItem{Designed leakage-controlled and held-out evaluations (leave-one-molecule-out and mouse H2); PLM advantages narrowed under distribution shift.}
+\resumeItem{ESMC 300M matched larger ESMC/ESM3 models within seed variation (ROC-AUC 0.919--0.921); released code, data, checkpoints, and a public server. [\href{https://github.com/daylight-00/PREpiBind}{\color{RoyalBlue}{code}}; \href{https://lcdd.snu.ac.kr/prepibind}{\color{RoyalBlue}{server}}]}
+\resumeProjectSubheading{LigTerm --- MHC-II Ligand-Terminal Prediction}{}{}
+\resumeItem{Reformulated cleavage prediction around the biological meaning of observed MHC-II ligand termini.}
+\resumeItem{Led model development using 19 immunopeptidomics studies and 400,000+ ligand units; assessed sequence and PLM features (external N/C AUROC: 0.703/0.710). [\href{https://github.com/daylight-00/ligterm}{\color{RoyalBlue}{code}}]}
+\resumeProjectSubheading{Large Language Models on the Korean Pharmacist Licensing Exam}{}{}
+\resumeItem{Led a bilingual benchmark of 27 LLMs across six years; assessed human-relative performance, scaling, and potential contamination; seven passed all exams in both languages. [\href{https://github.com/daylight-00/llms-pass-kple}{\color{RoyalBlue}{code}}]}
+\resumeItemListEnd
+
+\resumeSubheadingInline
+{Structure \& Knowledge Injection into Machine Learning Lab}{Seoul National University}{May 2024 -- Sep 2024}
+{Undergraduate Researcher (advisor: Jay-Yoon Lee)}{Seoul, South Korea}
+\resumeItemListStart
+\resumeProjectSubheading{Semi-supervised Learning for RoseTTAFold2NA}{\small\textit{collaboration with Minkyung Baek's lab}}{}
+\resumeItem{Implemented joint-loss semi-supervision with labeled and self-distilled structures, mixed data loading, loss routing, and distributed sampling.}
+\resumeItem{Designed controlled comparisons of PDB-only training, distilled-data augmentation, and joint-loss semi-supervision at 10/30/50\% label density.}
+\resumeItemListEnd
+
+\resumeSubheadingInline
+{Systems Pharmacology Lab}{Seoul National University}{Jun 2023 -- Jul 2023}
+{Undergraduate Internship (advisor: Minsoo Noh)}{Seoul, South Korea}
+\resumeItemListStart
+\resumeItem{Performed HaCaT cell culture and PGE$_2$ competitive ELISA; assessed tryptophol dose--response against NSAIDs.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS AND PREPRINTS-----------
+% Keep publication entries together; reassess page break when Steinegger Lab is added.
+\newpage
+\section{Publications \& Preprints}
+\begin{ieeereflist}
+\ieeerefitem{1}{PREpiBind: Protein Representation-integrated Epitope--MHC Class II Binding Prediction\\
+\textbf{David Hyunyoo Jang}, Dongwoo Kim, Untaek Hwang, Byungho Park, Yoonjoo Choi, Juyong Lee\\
+Under review; preprint: \textit{bioRxiv} (2026), \href{https://doi.org/10.64898/2026.09.15.751749}{\color{RoyalBlue}{doi:10.64898/2026.09.15.751749}}}
+\ieeerefitem{2}{Proprietary and Open-Source Large Language Models on the Korean Pharmacist Licensing Examination: A Comparative Benchmarking Study\\
+\textbf{David Hyunyoo Jang}, Juyong Lee\\
+Under review; preprint: \textit{medRxiv} (2025), \href{https://doi.org/10.1101/2025.04.15.25325584}{\color{RoyalBlue}{doi:10.1101/2025.04.15.25325584}}}
+\ieeerefitem{3}{LigTerm: ranking observed MHC class II ligand termini from sequence, and which residues the ranking relies on\\
+Dongwoo Kim, \textbf{David Hyunyoo Jang}, Woong-Hee Shin, Juyong Lee, Yoonjoo Choi\\
+\textit{in preparation}}
+\end{ieeereflist}
+
+
+
+
+%-----------RESEARCH SOFTWARE AND OPEN SOURCE-----------
+\section{Research Software \& Open-Source Contributions}
+% top-level list: use the nested-list spacing of the other sections' bullets
+\begin{itemize}[leftmargin=0.2in, itemsep=2pt, parsep=2pt]
+\resumeItem{\textbf{ESMFold2--AtomWorks} --- integrated ESMFold2 with AtomWorks and an optional Foundry training path; exact feature parity on reference fixtures and exact output parity under deterministic GPU kernels. [\href{https://github.com/daylight-00/esmfold2-atomworks}{\color{RoyalBlue}{code}}]}
+\resumeItem{\textbf{RosettaCommons Foundry} --- merged LigandMPNN inference improvements: per-design and ligand-interface confidence reporting, and parser overrides for AtomArray inputs. [\href{https://github.com/RosettaCommons/foundry/pull/306}{\color{RoyalBlue}{\#306}}; \href{https://github.com/RosettaCommons/foundry/pull/389}{\color{RoyalBlue}{\#389}}]}
+\resumeItem{\textbf{Upstream fixes} --- AtomWorks insertion-code residue parsing, proposed and incorporated upstream in \#116 [\href{https://github.com/RosettaCommons/atomworks/pull/107}{\color{RoyalBlue}{\#107}}]; ESMFold2 multi-component CCD ligand output, the same change now present upstream [\href{https://github.com/Biohub/esm/pull/416}{\color{RoyalBlue}{\#416}}].}
+% \resumeItem{\textbf{patinae} (Rust/WGPU molecular viewer) --- fixed renderer failures on low-limit GPUs and Windows. \textit{Merged} [\href{https://github.com/zmactep/patinae/pull/28}{\color{RoyalBlue}{\#28}}; \href{https://github.com/zmactep/patinae/pull/29}{\color{RoyalBlue}{\#29}}]}
+\resumeItemListEnd % = \end{itemize}\vspace{-5pt}
+
+
+%-----------PRESENTATIONS-----------
+\section{Presentations}
+\begin{ieeereflist}
+\ieeerefitem{1}{PREpiBind: Protein Representation-integrated Epitope--MHC Class II Binding Prediction\\
+KIDDS 2025 Summer Workshop (Korean In silico bioDesign and Discovery Society), Poster}
+\ieeerefitem{2}{DeepXeno: Structure-Informed Prediction of Xenotransplantation Immunogenicity \textit{(project later developed into PREpiBind)}\\
+2024 SNU Student-Directed Education Undergraduate Research Program, Talk (Outstanding Research Presentation)}
+\end{ieeereflist}
+
+
+%-----------AWARDS AND FUNDING-----------
+\section{Awards \& Funding}
+\resumeSubHeadingListStart
+\item \small \textbf{Research Excellence Award}, SNU President (2025) --- one of ten projects (two per field).
+\item \small \textbf{SNU Student-Directed Undergraduate Research Program} (2024) --- one of 36 funded projects (KRW 7M).
+\resumeSubHeadingListEnd
+
+
+%-----------TEACHING AND LEADERSHIP-----------
+\section{Teaching \& Leadership}
+\resumeSubHeadingListStart
+\resumeSubheadingInlineTwo{SNU Alpha}{Deep Learning Study Club}{Spring 2022 -- Winter 2024}{Executive Member, Co-Founder}{College of Pharmacy, Seoul National University}
+\resumeItemListStart
+\resumeItem{Co-founded a peer-led deep learning study club for pharmacy students and led weekly study sessions on natural language processing and PyTorch.}
+\resumeItemListEnd
+\resumeSubheading
+{Military Service}{Aug 2025 -- Feb 2027 (Expected)}
+{Team Leader, Sergeant}{Republic of Korea Army}
+\resumeItemListStart
+\resumeItem{Led a 10-person team, coordinating personnel and overseeing assigned duties.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------CLINICAL PHARMACY TRAINING-----------
+\section{Clinical Pharmacy Training}
+\resumeSubHeadingListStart
+\item \small \textbf{SNU Hospital} --- Hospital pharmacy practicum across 12 specialty departments (Dec 2024 -- Feb 2025).
+\item \small \textbf{E-Blue Pharmacy} --- Community pharmacy practicum (Feb -- Mar 2025).
+\resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+\textbf{Programming \& Data}: Python, PyTorch, NumPy, Bash, pandas, matplotlib \\
+\textbf{Modeling \& Docking}: RDKit, PyMOL, PyRosetta, RFdiffusion, LigandMPNN, AlphaFold 3, ESMFold2/ESMC, AtomWorks/Foundry, TMol \\
+\textbf{Systems \& DevOps}: Linux, Git, Slurm, conda/mamba, HuggingFace \\
+\textbf{Experimental Techniques}: cell culture (HaCaT), buffer/reagent prep, competitive ELISA, serial dilutions, plate reader
+}}
+\end{itemize}
+
+
+\end{document}
