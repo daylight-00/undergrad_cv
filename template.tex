@@ -16,6 +16,7 @@
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{verbatim}
 \usepackage{enumitem}
+\usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
@@ -103,7 +104,7 @@
 }
 
 \newcommand{\resumeSubheading}[4]{
-\vspace{-2pt}\item
+\Needspace{4\baselineskip}\vspace{-2pt}\item
 \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
 \textbf{#1} & \textbf{\small #2} \\
 \textit{\small#3} & \textit{\small #4} \\
@@ -111,7 +112,7 @@
 }
 
 \newcommand{\resumeSubheadingInline}[5]{
-\vspace{-2pt}\item
+\Needspace{4\baselineskip}\vspace{-2pt}\item
 \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
 \textbf{#1}, {#2} & \textbf{\small #3} \\
 \textit{\small#4} & \textit{\small #5} \\
@@ -119,7 +120,7 @@
 }
 
 \newcommand{\resumeSubheadingInlineTwo}[5]{
-\vspace{-2pt}\item
+\Needspace{4\baselineskip}\vspace{-2pt}\item
 \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
 \textbf{#1} $|$ {#2} & \textbf{\small #3} \\
 \textit{\small#4} & \textit{\small #5} \\
@@ -151,7 +152,7 @@
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 \newcommand{\resumeProjectSubheading}[3]{
-\vspace{1pt}\item[]
+\Needspace{3\baselineskip}\vspace{1pt}\item[]
 \hspace*{-0.5\labelwidth}%
 \begin{tabular*}{\dimexpr\linewidth+0.5\labelwidth\relax}[t]{l@{\extracolsep{\fill}}r}
 \textbf{\small #1} {#2} & {\small #3} \\
@@ -192,7 +193,7 @@
 % Add Steinegger Lab above Independent Research after the internship begins.
 % Update Design Cycle results at submission; do not claim greedy-policy success prematurely.
 \resumeSubheading
-{Independent Research}{Jun 2026 -- Present}
+{Independent Research}{}
 {Computational protein design}{}
 \resumeItemListStart
 \resumeProjectSubheading{Design Cycle --- Multi-objective Optimization in Iterative Protein Design}{}{Jun 2026 -- Present}
@@ -217,6 +218,8 @@
 \resumeItem{Extended RFdiffusion2 inference to expose its existing atom-wise relative solvent accessibility conditioning, enabling ligand-atom-level control of burial and exposure; demonstrated the implementation on trimethyllysine (M3L). [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{PR}}]}
 \resumeItemListEnd
 
+% Start the remaining research experience on a fresh page.
+\newpage
 \resumeSubheadingInline
 {Laboratory of Computational Drug Discovery}{Seoul National University}{Jul 2023 -- Aug 2025}
 {Undergraduate Researcher (advisor: Juyong Lee)}{Seoul, South Korea}
@@ -269,6 +272,7 @@ Dongwoo Kim, \textbf{David Hyunyoo Jang}, Woong-Hee Shin, Juyong Lee, Yoonjoo Ch
 
 
 %-----------RESEARCH SOFTWARE AND OPEN SOURCE-----------
+\newpage
 \section{Research Software \& Open-Source Contributions}
 % top-level list: use the nested-list spacing of the other sections' bullets
 \begin{itemize}[leftmargin=0.2in, itemsep=2pt, parsep=2pt]
