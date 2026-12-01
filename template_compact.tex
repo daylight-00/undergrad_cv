@@ -17,7 +17,7 @@
 \usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage{needspace}
-\setlist[itemize]{itemsep=0pt,parsep=0pt,topsep=2pt,partopsep=0pt}
+\setlist[itemize]{itemsep=2pt,parsep=0pt,topsep=6pt,partopsep=0pt}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
@@ -94,7 +94,7 @@
 
 \newcommand{\resumeItem}[1]{
 \item\small{
-{#1 \vspace{-2pt}}
+{#1 \vspace{-1pt}}
 }
 }
 
@@ -109,7 +109,7 @@
 \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
 \textbf{#1} & \textbf{\small #2} \\
 \textit{\small#3} & \textit{\small #4} \\
-\end{tabular*}\vspace{-7pt}
+\end{tabular*}\vspace{-4pt}
 }
 
 \newcommand{\resumeSubheadingInline}[5]{
@@ -117,7 +117,7 @@
 \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
 \textbf{#1}, {#2} & \textbf{\small #3} \\
 \textit{\small#4} & \textit{\small #5} \\
-\end{tabular*}\vspace{-7pt}
+\end{tabular*}\vspace{-4pt}
 }
 
 \newcommand{\resumeSubheadingInlineTwo}[5]{
@@ -125,14 +125,14 @@
 \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
 \textbf{#1} $|$ {#2} & \textbf{\small #3} \\
 \textit{\small#4} & \textit{\small #5} \\
-\end{tabular*}\vspace{-7pt}
+\end{tabular*}\vspace{-4pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
 \item
 \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
 \textit{\small#1} & \textit{\small #2} \\
-\end{tabular*}\vspace{-7pt}
+\end{tabular*}\vspace{-4pt}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
@@ -150,14 +150,14 @@
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.2in]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
 
 \newcommand{\resumeProjectSubheading}[3]{
 \Needspace{3\baselineskip}\vspace{1pt}\item[]
 \hspace*{-0.5\labelwidth}%
 \begin{tabular*}{\dimexpr\linewidth+0.5\labelwidth\relax}[t]{l@{\extracolsep{\fill}}r}
 \textbf{\small #1} {#2} & {\small #3} \\
-\end{tabular*}\vspace{-5pt}
+\end{tabular*}\vspace{-3pt}
 }
 
 %-------------------------------------------
@@ -234,6 +234,8 @@
 \resumeItem{Led a bilingual benchmark of 27 LLMs across six years; assessed human-relative performance, scaling, and potential contamination; seven passed all exams in both languages. [\href{https://github.com/daylight-00/llms-pass-kple}{\color{RoyalBlue}{code}}]}
 \resumeItemListEnd
 
+% Reassess this page break after the Steinegger Lab entry is added.
+\newpage
 \resumeSubheadingInline
 {Structure \& Knowledge Injection into Machine Learning Lab}{Seoul National University}{May 2024 -- Sep 2024}
 {Undergraduate Researcher (advisor: Jay-Yoon Lee)}{Seoul, South Korea}
@@ -252,8 +254,6 @@
 \resumeSubHeadingListEnd
 
 %-----------PUBLICATIONS AND PREPRINTS-----------
-% Keep publication entries together; reassess page break when Steinegger Lab is added.
-\newpage
 \section{Publications \& Preprints}
 \begin{ieeereflist}
 \ieeerefitem{1}{PREpiBind: Protein Representation-integrated Epitope--MHC Class II Binding Prediction\\
@@ -278,7 +278,7 @@ Dongwoo Kim, \textbf{David Hyunyoo Jang}, Woong-Hee Shin, Juyong Lee, Yoonjoo Ch
 \resumeItem{\textbf{RosettaCommons Foundry} --- merged LigandMPNN inference improvements: per-design and ligand-interface confidence reporting, and parser overrides for AtomArray inputs. [\href{https://github.com/RosettaCommons/foundry/pull/306}{\color{RoyalBlue}{\#306}}; \href{https://github.com/RosettaCommons/foundry/pull/389}{\color{RoyalBlue}{\#389}}]}
 \resumeItem{\textbf{Upstream fixes} --- AtomWorks insertion-code residue parsing, proposed and incorporated upstream in \#116 [\href{https://github.com/RosettaCommons/atomworks/pull/107}{\color{RoyalBlue}{\#107}}]; ESMFold2 multi-component CCD ligand output, the same change now present upstream [\href{https://github.com/Biohub/esm/pull/416}{\color{RoyalBlue}{\#416}}].}
 % \resumeItem{\textbf{patinae} (Rust/WGPU molecular viewer) --- fixed renderer failures on low-limit GPUs and Windows. \textit{Merged} [\href{https://github.com/zmactep/patinae/pull/28}{\color{RoyalBlue}{\#28}}; \href{https://github.com/zmactep/patinae/pull/29}{\color{RoyalBlue}{\#29}}]}
-\resumeItemListEnd % = \end{itemize}\vspace{-5pt}
+\resumeItemListEnd % = \end{itemize}\vspace{-3pt}
 
 
 %-----------PRESENTATIONS-----------
@@ -302,16 +302,8 @@ KIDDS 2025 Summer Workshop (Korean In silico bioDesign and Discovery Society), P
 %-----------TEACHING AND LEADERSHIP-----------
 \section{Teaching \& Leadership}
 \resumeSubHeadingListStart
-\resumeSubheadingInlineTwo{SNU Alpha}{Deep Learning Study Club}{Spring 2022 -- Winter 2024}{Executive Member, Co-Founder}{College of Pharmacy, Seoul National University}
-\resumeItemListStart
-\resumeItem{Co-founded a peer-led deep learning study club for pharmacy students and led weekly study sessions on natural language processing and PyTorch.}
-\resumeItemListEnd
-\resumeSubheading
-{Military Service}{Aug 2025 -- Feb 2027 (Expected)}
-{Team Leader, Sergeant}{Republic of Korea Army}
-\resumeItemListStart
-\resumeItem{Led a 10-person team, coordinating personnel and overseeing assigned duties.}
-\resumeItemListEnd
+\item \small \textbf{SNU Alpha} --- Co-founded a pharmacy deep learning study club; led NLP and PyTorch study sessions (2022--2024).
+\item \small \textbf{Republic of Korea Army} --- Sergeant, led a 10-person team (Aug 2025 -- Feb 2027, expected).
 \resumeSubHeadingListEnd
 
 %-----------CLINICAL PHARMACY TRAINING-----------
@@ -325,10 +317,9 @@ KIDDS 2025 Summer Workshop (Korean In silico bioDesign and Discovery Society), P
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in, label={}]
 \small{\item{
-\textbf{Programming \& Data}: Python, PyTorch, NumPy, Bash, pandas, matplotlib \\
-\textbf{Modeling \& Docking}: RDKit, PyMOL, PyRosetta, RFdiffusion, LigandMPNN, AlphaFold 3, ESMFold2/ESMC, AtomWorks/Foundry, TMol \\
-\textbf{Systems \& DevOps}: Linux, Git, Slurm, conda/mamba, HuggingFace \\
-\textbf{Experimental Techniques}: cell culture (HaCaT), buffer/reagent prep, competitive ELISA, serial dilutions, plate reader
+\textbf{Computing}: Python, PyTorch, NumPy, pandas, Bash, Linux, Git, Slurm, conda/mamba \\
+\textbf{Modeling}: RFdiffusion, LigandMPNN, AlphaFold 3, ESMFold2/ESMC, PyRosetta, RDKit, TMol, AtomWorks/Foundry \\
+\textbf{Experimental}: HaCaT cell culture, buffer/reagent preparation, competitive ELISA, plate reader
 }}
 \end{itemize}
 
