@@ -15,6 +15,8 @@ The template targets [tectonic](https://tectonic-typesetting.github.io/) (XeTeX)
 - `template.tex` / `template.pdf`: detailed research CV (three pages).
 - `template_compact.tex` / `template_compact.pdf`: compact resume (two pages; recommended for the current GRL review packet).
 
+Both sources use `cvstyle.sty` for their shared layout and LaTeX commands.
+
 Build either source using Tectonic:
 
 ```sh

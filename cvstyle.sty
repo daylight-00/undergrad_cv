@@ -1,0 +1,150 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvstyle}
+
+\newif\ifcvstyle@compact
+\DeclareOption{compact}{\cvstyle@compacttrue}
+\ProcessOptions\relax
+
+\RequirePackage[empty]{fullpage}
+\RequirePackage{titlesec}
+\RequirePackage[usenames,dvipsnames]{color}
+\RequirePackage{enumitem}
+\RequirePackage{needspace}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage[english]{babel}
+\RequirePackage{fontawesome5}
+\RequirePackage{fontspec}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \RequirePackage[sfdefault]{FiraSans}
+% \RequirePackage[sfdefault]{roboto}
+% \RequirePackage[sfdefault]{noto-sans}
+% \RequirePackage[default]{sourcesanspro}
+
+% serif
+% \RequirePackage{CormorantGaramond}
+\setmainfont{XCharter}[ % OpenType extension of Bitstream Charter
+  Extension      = .otf,
+  UprightFont    = *-Roman,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+]
+\frenchspacing            % no extra space after sentence punctuation
+
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+\vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\ifcvstyle@compact
+  \setlist[itemize]{itemsep=2pt,parsep=0pt,topsep=6pt,partopsep=0pt}
+  \titlespacing*{\section}{0pt}{10pt}{9pt}
+  \newcommand{\cvstyle@itemskip}{-1pt}
+  \newcommand{\cvstyle@headingskip}{-4pt}
+  \newcommand{\cvstyle@listskip}{-3pt}
+\else
+  \newcommand{\cvstyle@itemskip}{-2pt}
+  \newcommand{\cvstyle@headingskip}{-7pt}
+  \newcommand{\cvstyle@listskip}{-5pt}
+\fi
+
+\newenvironment{ieeereflist}{
+\begin{list}{}{
+\setlength{\leftmargin}{2.0em}
+\setlength{\itemindent}{0pt}
+\setlength{\labelwidth}{1.5em}
+\setlength{\labelsep}{0.5em}
+\setlength{\listparindent}{0pt}
+\setlength{\parsep}{0pt}
+\setlength{\topsep}{0pt}
+\setlength{\partopsep}{0pt}
+}
+}{
+\end{list}
+}
+\newcommand{\ieeerefitem}[2]{\item[\small\textbf{[#1]}] \small#2}
+
+\newcommand{\resumeItem}[1]{
+\item\small{
+{#1 \vspace{\cvstyle@itemskip}}
+}
+}
+
+\newcommand{\classesList}[4]{
+\item\small{
+{#1 #2 #3 #4 \vspace{-2pt}}
+}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\Needspace{4\baselineskip}\vspace{-2pt}\item
+\begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1} & \textbf{\small #2} \\
+\textit{\small#3} & \textit{\small #4} \\
+\end{tabular*}\vspace{\cvstyle@headingskip}
+}
+
+\newcommand{\resumeSubheadingTitle}[1]{
+\Needspace{4\baselineskip}\vspace{-2pt}\item
+\textbf{#1}\vspace{\cvstyle@headingskip}
+}
+
+\newcommand{\resumeSubheadingInline}[5]{
+\Needspace{4\baselineskip}\vspace{-2pt}\item
+\begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1}, {#2} & \textbf{\small #3} \\
+\textit{\small#4} & \textit{\small #5} \\
+\end{tabular*}\vspace{\cvstyle@headingskip}
+}
+
+\newcommand{\resumeSubheadingInlineTwo}[5]{
+\Needspace{4\baselineskip}\vspace{-2pt}\item
+\begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1} $|$ {#2} & \textbf{\small #3} \\
+\textit{\small#4} & \textit{\small #5} \\
+\end{tabular*}\vspace{\cvstyle@headingskip}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+\item
+\begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+\textit{\small#1} & \textit{\small #2} \\
+\end{tabular*}\vspace{\cvstyle@headingskip}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.2in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{\cvstyle@listskip}}
+
+\newcommand{\resumeProjectSubheading}[3]{
+\Needspace{3\baselineskip}\vspace{1pt}\item[]
+\hspace*{-0.5\labelwidth}%
+\begin{tabular*}{\dimexpr\linewidth+0.5\labelwidth\relax}[t]{l@{\extracolsep{\fill}}r}
+\textbf{\small #1} {#2} & {\small #3} \\
+\end{tabular*}\vspace{\cvstyle@listskip}
+}
