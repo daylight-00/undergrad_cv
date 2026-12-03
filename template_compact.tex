@@ -187,7 +187,8 @@
 {Korea University}{Mar 2019 -- Aug 2021}
 {Coursework in Materials Science and Engineering (no degree)}{Seoul, South Korea}
 \resumeSubHeadingListEnd
-
+\vspace{-2pt}
+{\small\textbf{Research interests:} Computational protein design, designability, and stimulus-responsive protein function.\par}
 
 %-----------EXPERIENCE-----------
 \section{Research Experience}
@@ -198,6 +199,8 @@
 {Upcoming Undergraduate Research Internship (advisor: Martin Steinegger)}{Seoul, South Korea}
 \vspace{2pt}
 % Update Design Cycle results at submission; do not claim greedy-policy success prematurely.
+% Private repository URLs are intentionally omitted from the reviewer-facing CV.
+% Restore links only when an appropriate public evidence page is available.
 \resumeSubheading
 {Independent Research}{}
 {Computational protein design}{}
@@ -205,8 +208,8 @@
 \resumeProjectSubheading{Design Cycle --- Multi-objective Optimization in Iterative Protein Design}{}{Jun 2026 -- Present}
 \resumeItem{Investigating multi-metric design optimization, motivated by conflicting trends in LigandMPNN--FastRelax recycling.}
 \resumeItem{Developed a selection-free graph framework integrating LigandMPNN, TMol, and ESMFold2 to compare structural transformations and selection policies retrospectively.}
-\resumeItem{Selected four of 219,575 candidate policies; validated two-cycle composite computational quality gains over initial and random-redesign controls on 68 additional designs, with gains also observed in RF3 and AlphaFold 3 evaluations withheld from selection. [\href{https://github.com/daylight-00/design_cycle/blob/384c0c9/runs/validation_v1/analysis_primary/REPORT.md}{\color{RoyalBlue}{validation}}]}
-\resumeItem{Seeking efficient stationary selection rules for sustained multi-cycle improvement without lookahead. [\href{https://github.com/daylight-00/design_cycle}{\color{RoyalBlue}{code}}]}
+\resumeItem{Selected four of 219,575 candidate policies; validated two-cycle composite computational quality gains over initial designs and random redesign on 68 additional designs, with gains in RF3 and AlphaFold 3 evaluations not used for selection.}
+\resumeItem{Investigating stationary selection rules for sustained multi-cycle improvement without lookahead.}
 \resumeProjectSubheading{Foldspace --- ESMC-Derived Latents for Sequence--Structure Generation}{}{Sep -- Nov 2026}
 \resumeItem{Explored ESMC-derived latent replacement in RFD4-Proteina and direct generation of ESMFold2 mixed-single representations without a separate C$\alpha$ trace.}
 \resumeItem{Matched-control reconstruction and flow-matching experiments showed that high sequence decodability did not ensure reliable unconditional protein generation under tested settings. [\href{https://github.com/daylight-00/foldspace}{\color{RoyalBlue}{code}}]}
@@ -219,9 +222,9 @@
 \resumeProjectSubheading{De Novo Binder Design for Phenytoin and Carbamazepine Sensors}{}{}
 \resumeItem{Conducted de novo binder design with Kirill Alexandrov's lab using diffusion, LigandMPNN, Rosetta, and structure prediction; delivered shortlisted designs to collaborators.}
 \resumeItem{Developed a scalable evaluation workflow integrating AlphaFold 3, Boltz-2, and PLACER, with symmetry-aware and linker-agnostic ligand RMSD calculations. [\href{https://github.com/daylight-00/ligand_binder_design}{\color{RoyalBlue}{code}}]}
-\resumeItem{Introduced metric-guided LigandMPNN--FastRelax recycling; across 63 trajectories, mean candidate-pool Rosetta ddG ($-30.24 \to -35.13$) and LigandMPNN scores ($0.799 \to 0.674$) decreased from cycle 1 to 32, but refolding metrics worsened. [\href{https://github.com/daylight-00/ligandMPNN_FR}{\color{RoyalBlue}{code}}]}
+\resumeItem{Extended LigandMPNN--FastRelax recycling with per-candidate relaxation and metric-guided selection of inputs for subsequent sequence sampling; across 63 trajectories, mean pool Rosetta ddG ($-30.24 \to -35.13$) and LigandMPNN scores ($0.799 \to 0.674$) decreased from cycle 1 to 32, but later analysis found poorer refolding metrics. [\href{https://github.com/daylight-00/ligandMPNN_FR}{\color{RoyalBlue}{code}}]}
 \resumeProjectSubheading{RFdiffusion2 Atom-wise rASA Conditioning}{}{}
-\resumeItem{Exposed RFdiffusion2's existing atom-wise relative solvent accessibility conditioning at inference to control ligand burial/exposure; demonstrated on trimethyllysine (M3L). [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{open PR}}]}
+\resumeItem{Exposed RFdiffusion2's existing atom-wise relative solvent accessibility conditioning at inference to specify ligand-atom burial and exposure targets; demonstrated on trimethyllysine (M3L). [\href{https://github.com/RosettaCommons/RFdiffusion2/pull/35}{\color{RoyalBlue}{open PR}}]}
 \resumeItemListEnd
 
 \resumeSubheadingInline
@@ -232,9 +235,9 @@
 \resumeItem{Led a benchmark of 10 protein representations under shared joint attention; protein language models (PLMs) generally led qualitative/MS datasets, while NetMHCIIpan-4.3 led thresholded IC50.}
 \resumeItem{Designed leakage-controlled and held-out evaluations (leave-one-molecule-out and mouse H2); PLM advantages narrowed under distribution shift.}
 \resumeItem{ESMC 300M matched larger ESMC/ESM3 models within seed variation (ROC-AUC 0.919--0.921); released code, data, checkpoints, and a public server. [\href{https://github.com/daylight-00/PREpiBind}{\color{RoyalBlue}{code}}; \href{https://lcdd.snu.ac.kr/prepibind}{\color{RoyalBlue}{server}}]}
-\resumeProjectSubheading{LigTerm --- MHC-II Ligand-Terminal Prediction}{}{}
+\resumeProjectSubheading{LigTerm --- MHC-II Ligand-Terminal Ranking}{}{}
 \resumeItem{Reformulated cleavage prediction around the biological meaning of observed MHC-II ligand termini.}
-\resumeItem{Led model development using 19 immunopeptidomics studies and 400,000+ ligand units; assessed sequence and PLM features (external N/C AUROC: 0.703/0.710). [\href{https://github.com/daylight-00/ligterm}{\color{RoyalBlue}{code}}]}
+\resumeItem{Led development of sequence-based ranking models trained on 417,415 ligand units from 125 studies (external protein-macro AUROC: 0.703/0.710, N/C termini). [\href{https://github.com/daylight-00/ligterm}{\color{RoyalBlue}{code}}]}
 \resumeProjectSubheading{Large Language Models on the Korean Pharmacist Licensing Exam}{}{}
 \resumeItem{Led a bilingual benchmark of 27 LLMs across six years; assessed human-relative performance, scaling, and potential contamination; seven passed all exams in both languages. [\href{https://github.com/daylight-00/llms-pass-kple}{\color{RoyalBlue}{code}}]}
 \resumeItemListEnd
@@ -247,7 +250,7 @@
 \resumeItemListStart
 \resumeProjectSubheading{Semi-supervised Learning for RoseTTAFold2NA}{\small\textit{collaboration with Minkyung Baek's lab}}{}
 \resumeItem{Implemented joint-loss semi-supervision with labeled and self-distilled structures, mixed data loading, loss routing, and distributed sampling.}
-\resumeItem{Designed controlled comparisons of PDB-only training, distilled-data augmentation, and joint-loss semi-supervision at 10/30/50\% label density.}
+\resumeItem{Compared PDB-only reference runs with distilled-data augmentation and joint-loss training on a reduced RF2NA model at 10/30/50\% label density.}
 \resumeItemListEnd
 
 \resumeSubheadingInline
@@ -259,7 +262,7 @@
 \resumeSubHeadingListEnd
 
 %-----------PUBLICATIONS AND PREPRINTS-----------
-\section{Publications \& Preprints}
+\section{Preprints \& Manuscripts}
 \begin{ieeereflist}
 \ieeerefitem{1}{PREpiBind: Protein Representation-integrated Epitope--MHC Class II Binding Prediction\\
 \textbf{David Hyunyoo Jang}, Dongwoo Kim, Untaek Hwang, Byungho Park, Yoonjoo Choi, Juyong Lee\\

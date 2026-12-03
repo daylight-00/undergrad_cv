@@ -12,8 +12,8 @@ The template targets [tectonic](https://tectonic-typesetting.github.io/) (XeTeX)
 
 ## IPD USRP 2027 application branch
 
-- `template.tex`: detailed research CV candidate (target: three pages).
-- `template_compact.tex`: compact resume candidate (target: two pages).
+- `template.tex` / `template.pdf`: detailed research CV (three pages).
+- `template_compact.tex` / `template_compact.pdf`: compact resume (two pages; recommended for the current GRL review packet).
 
 Build either source using Tectonic:
 
@@ -22,9 +22,9 @@ tectonic -X compile template.tex
 tectonic -X compile template_compact.tex
 ```
 
-The existing tracked `template.pdf` is inherited from main and does **not** represent these revised sources. Regenerate before submission.
+The tracked PDFs were built from the accompanying LaTeX sources for GRL review.
 
-Layout check (2026-12-02, upstream-adoption revision): both complete local LaTeX sources were verified byte-for-byte against the GitHub blob SHAs before compiling with XeLaTeX. The detailed source (0d1c0ed54e3a53e1b0899d2fbcd44f22556aa462) builds to three US Letter pages; the compact source (2a3e4bac26273bccd80c65b6a43da37d2c3212da) builds to two. All five pages were rendered and inspected; no visible overlap or clipping was found. All 33 distinct source href targets in the detailed PDF and all 29 in the compact PDF were present as URI links. XCharter fonts are embedded; XeLaTeX emitted nonfatal Korean-font shape substitution and fancyhdr spacing warnings, with no overfull-box or missing-character warnings. No further text or spacing changes were needed. Tectonic could not be used offline because its required bundle was not cached. The new PDFs were generated locally, not committed to GitHub; regenerate the tracked PDF before submission.
+Historical layout check (2026-12-02, upstream-adoption revision) verified the detailed source blob `0d1c0ed54e3a53e1b0899d2fbcd44f22556aa462` and the compact source blob `2a3e4bac26273bccd80c65b6a43da37d2c3212da`. The XeLaTeX builds produced three and two US Letter pages with embedded XCharter fonts. Visual inspection found no overlap or clipping, and all 33 detailed and 29 compact URI targets were present. XeLaTeX emitted nonfatal Korean-font shape substitution and fancyhdr spacing warnings. The Tectonic bundle was unavailable offline.
 
 Offline fallback, when the required TeX Live packages and XCharter fonts are installed:
 
@@ -34,6 +34,22 @@ xelatex -interaction=nonstopmode -halt-on-error template_compact.tex
 ```
 
 Before submission, update Design Cycle with the actual final results, replace the upcoming Steinegger Lab entry with actual dates and research after the internship begins, verify publication/PR statuses and degree wording, and check the official submission requirements. No successful greedy-policy result or future internship activity is assumed.
+
+## LOI/LoR synchronization (2026-12-03 KST)
+
+This revision updates IPD branch snapshot `15940815a81867ef11f80887219755401b18b32f` to align with LOI V7.2 and LoR V5.1.
+
+- Added a single research-interests line: computational protein design, designability, and stimulus-responsive protein function. This describes interests, not prior experimental accomplishments.
+- Design Cycle: preserved the completed two-cycle computational validation, the RF3/AF3 evaluation distinction, and the ongoing stationary-policy question. Removed the two private repository URLs from both reviewer-facing CVs. The separate research update and validation report can be shared with GRL if appropriate.
+- GRL recycling: clarified per-candidate relaxation and metric-guided selection of the inputs for subsequent sequence sampling; preserved the 63-trajectory numerical summary and later deterioration of refolding metrics. Source: [workflow and original-script comparison](https://github.com/daylight-00/ligandMPNN_FR).
+- RFdiffusion2: distinguished specifying atom-wise burial/exposure targets at inference from establishing general control of the resulting structure. M3L example and open-PR status retained. Source: [PR #35](https://github.com/RosettaCommons/RFdiffusion2/pull/35).
+- LigTerm: separated 125 studies and 417,415 verified training units from the 19-study development evaluation. Used sequence-based ranking terminology and explicitly identified external protein-macro AUROCs. Detailed version also identifies the four-study external cohort and preserves the earlier PLM-feature investigation. Source: [evaluation](https://github.com/daylight-00/ligterm/blob/main/docs/EVALUATION.md).
+- RF2NA: identified the reduced research-scale model and the inherited PDB-only reference runs.
+- Renamed Publications & Preprints to Preprints & Manuscripts. The existing open-source contribution audit, publication metadata, research experience, education and leadership entries otherwise remain unchanged.
+
+The external revision was built with two XeLaTeX passes per file. The compact CV has two US Letter pages and the detailed CV has three. Visual inspection of all five pages found no clipping or overlap. The PDFs contain all 27 compact and 31 detailed URI targets, and the Design Cycle links were removed. XCharter is embedded. The build reported nonfatal font-shape substitution and fancyhdr spacing warnings.
+
+For final submission, retain the upcoming Steinegger Lab wording until actual dates and work are known. Update Design Cycle only with completed results. Recheck degree wording, academic eligibility, publication and PR status, and filenames.
 
 ## Software contribution audit (2026-12-02)
 
