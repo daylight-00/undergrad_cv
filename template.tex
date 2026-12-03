@@ -111,6 +111,11 @@
 \end{tabular*}\vspace{-7pt}
 }
 
+\newcommand{\resumeSubheadingTitle}[1]{
+\Needspace{4\baselineskip}\vspace{-2pt}\item
+\textbf{#1}\vspace{-7pt}
+}
+
 \newcommand{\resumeSubheadingInline}[5]{
 \Needspace{4\baselineskip}\vspace{-2pt}\item
 \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
@@ -199,9 +204,7 @@
 % Update Design Cycle results at submission; do not claim greedy-policy success prematurely.
 % Private repository URLs are intentionally omitted from the reviewer-facing CV.
 % Restore links only when an appropriate public evidence page is available.
-\resumeSubheading
-{Independent Research}{}
-{Computational protein design}{}
+\resumeSubheadingTitle{Independent Research}
 \resumeItemListStart
 \resumeProjectSubheading{Design Cycle --- Multi-objective Optimization in Iterative Protein Design}{}{Jun 2026 -- Present}
 \resumeItem{Investigating coordinated improvement of computational design quality, motivated by conflicting metric trends in LigandMPNN--FastRelax recycling.}
